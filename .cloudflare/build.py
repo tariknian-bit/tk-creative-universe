@@ -7,7 +7,7 @@ origin = 'https://tariknian-bit.github.io/tk-creative-universe/'
 out = Path('dist')
 out.mkdir(exist_ok=False)
 rules = []
-for name in ('index.html', 'robots.txt', 'sitemap.xml', 'Space.webp', 'desk.jpg', 'fonts', 'intro', 'work', 'downloads'):
+for name in ('index.html', 'google551b884d5bba0aaa.html', 'robots.txt', 'sitemap.xml', 'Space.webp', 'desk.jpg', 'fonts', 'intro', 'work', 'downloads'):
     root = Path(name)
     for file in sorted(root.rglob('*')) if root.is_dir() else [root]:
         if file.is_dir() or file.name.startswith('.'):
