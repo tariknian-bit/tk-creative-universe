@@ -111,7 +111,7 @@ html:has(#contact[open]){overflow:hidden}
 <a style="--x:67.1%;--y:54.53%" aria-haspopup="dialog" href="mailto:tarik.kamal@live.com">Contact</a>
 </nav></div></div></main>
 <dialog id="contact" aria-labelledby="contactTitle">
-<form id="brief" method="post" action="https://formsubmit.co/ajax/tarik.kamal@live.com">
+<form id="brief" method="post" action="https://api.web3forms.com/submit">
  <div class="contactTop"><span>TKDES STUDIO</span><button type="button" id="closeBrief">← Back to desk</button></div>
  <h2 id="contactTitle">LET’S TALK<span>.</span></h2>
  <a class="address" href="mailto:tarik.kamal@live.com">tarik.kamal@live.com ↗</a>
@@ -119,10 +119,11 @@ html:has(#contact[open]){overflow:hidden}
  <label>Your name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
  <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
  </div>
- <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
- <input type="hidden" name="_subject" value="TKDES Studio | Portfolio inquiry">
+ <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+ <input type="hidden" name="access_key" value="4305d406-5dac-4a4b-814c-6a4236591394">
+ <input type="hidden" name="subject" value="TKDES Studio | Portfolio inquiry">
  <label>Message<textarea rows="4" name="message" required maxlength="3000" placeholder="Tell me about your project, timeline or idea."></textarea></label>
- <p class="note">Your message goes to Tarik via FormSubmit.</p>
+ <p class="note">Your message goes to Tarik via Web3Forms.</p>
  <div class="actions"><button type="submit">Send message ↗</button><button type="button" id="copyBrief">Copy text</button><a id="mailBrief" href="mailto:tarik.kamal@live.com">Use email</a></div>
  <div id="result" role="status" aria-live="polite"></div>
 </form>
@@ -149,7 +150,7 @@ html:has(#contact[open]){overflow:hidden}
  form.oninput=()=>{note.setCustomValidity('');result.textContent=''};
  form.onsubmit=async e=>{
   e.preventDefault();
-  if(send.disabled||form.elements._honey.value)return;
+  if(send.disabled||form.elements.botcheck.checked)return;
   if(!note.value.trim()){note.setCustomValidity('Please add a message.');note.reportValidity();return}
   const data=new FormData(form);
   send.disabled=true;result.textContent='Sending…';
@@ -159,7 +160,7 @@ html:has(#contact[open]){overflow:hidden}
   try{
    const res=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
    const info=await res.json();
-   if(!res.ok||String(info.success)!=='true'||/activat|confirm your email/i.test(info.message||''))throw Error();
+   if(!res.ok||info.success!==true)throw Error();
    result.textContent='Thanks! Your message was submitted.';form.reset()
   }catch{result.textContent='Delivery unconfirmed. Your text is still here. Use email or copy it above.'}
   finally{clearTimeout(timer);send.disabled=false;fields.forEach(f=>f.readOnly=false)}
