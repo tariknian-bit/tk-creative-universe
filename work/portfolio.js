@@ -23,7 +23,7 @@ for(const link of [trigger,cvLink]){
 }
 const resume=document.createElement('dialog');
 resume.id='resume';resume.setAttribute('aria-label','Tarik Kamal · Art Director CV');
-resume.innerHTML=`<div><a href="${cvURL}" download="Tarik-Kamal-Art-Director-CV.pdf">Download CV ↓</a><button>← Back to desk</button></div><section tabindex="0"><button class="cvZoom" aria-label="Zoom in" aria-pressed="false"><img loading="lazy" src="work/media/cv-1.jpg" alt="Tarik Kamal · Art Director · CV"></button></section>`;
+resume.innerHTML=`<div><a href="${cvURL}" download="Tarik-Kamal-Art-Director-CV.pdf">Download CV ↓</a><button>← Back to desk</button></div><section tabindex="0"><button class="cvZoom" aria-label="Zoom in" aria-pressed="false"><img loading="lazy" src="work/media/cv-1.jpg" alt="Tarik Kamal’s art director resume with work experience, design skills and contact information"></button></section>`;
 document.body.append(resume);
 cvLink.onclick=e=>{e.preventDefault();stop();resume.showModal();resume.querySelector('section').scrollTop=0};
 resume.querySelector('button').onclick=()=>resume.close();
@@ -32,8 +32,223 @@ resume.onclose=()=>cvLink.focus({preventScroll:true});
 const cvZoom=resume.querySelector(".cvZoom");cvZoom.onclick=()=>{const on=cvZoom.getAttribute("aria-pressed")!=="true";cvZoom.setAttribute("aria-pressed",on);cvZoom.ariaLabel=on?"Fit page":"Zoom in"};resume.addEventListener("close",()=>{cvZoom.setAttribute("aria-pressed","false");cvZoom.ariaLabel="Zoom in"});
 const titles={'kabbani-ramadan':'Ramadan','kabbani-sale':'The Offer Takes the Stage',insta2:'Mafesh Cash',insta3:'Kabbani & Contact',insta1:'Summer offer', 'across-nyc':'Across NYC','hero-final':'Hero · Final','hero-process':'Hero · Process','justin-moore-intro':'Justin Moore · Intro'};
 const filmName=k=>titles[k]||k.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase());
+const artworkDescriptions={
+  "4": "Building façade wrapped in a red sale banner with a gold 50% and a car",
+  "5": "Pencil studies of the 50% lettering and cars alongside the finished billboard",
+  "6": "Tall, square and wide versions of the red sale campaign on outdoor signs",
+  "7": "Illuminated red billboards on both sides of a city road at night",
+  "8": "Billboard storyboard and its photographed roadside installation",
+  "9": "White Mercedes beside a gold 50% discount on a split black and red background",
+  "10": "Close views of the gold offer lettering and the white Mercedes",
+  "11": "Ten street photographs showing the sale campaign on illuminated signs",
+  "12": "Hot air balloons above a furnished bedroom and a falling red price chart",
+  "13": "Two bedroom offers with prices set below staged interiors",
+  "14": "Three partner promotions featuring furniture and large instalment figures",
+  "15": "Red and white zeroes frame dining and bedroom offers",
+  "16": "Mother’s Day promotions with family portraits and furniture",
+  "17": "Online shopping ads featuring a phone and a grid of store offers",
+  "18": "Kitchen, bedroom and mattress promotions with red price accents",
+  "19": "Bedroom promotion and a free delivery ad featuring a white truck",
+  "20": "Three vertical furniture posts showing sofas and dining sets",
+  "21": "Circular detail shots above staged living and dining rooms",
+  "22": "Armchair, dining set and yellow lounge chair in vertical product stories",
+  "23": "Two roll-up banners, including a red recruitment design",
+  "24": "Three kitchen department banners with fitted cabinetry and material samples",
+  "25": "Vertical display banners featuring seating, a bed and an adjustable desk",
+  "26": "Outdoor furniture displays featuring a parasol, hanging chair and garden swing",
+  "27": "Red price list and black chair promotion on freestanding banners",
+  "28": "Three display banners featuring an armchair, bedding and a gold 50%",
+  "29": "Printed roll-up banner beside its original artwork",
+  "30": "Overlapping printed furniture catalogues with red sale graphics",
+  "31": "Stack of campaign catalogues and alternative cover designs",
+  "32": "Open catalogues with room photography and product grids",
+  "33": "Truck wrap showing a road curving from a car to a red chair",
+  "34": "Black truck wrap showcasing gold lights and chandeliers",
+  "35": "White delivery truck with a staged dining room on its side",
+  "36": "Ramadan film still and storyboard frames in warm lantern light",
+  "37": "Red film frames featuring the 50% offer, furniture and Mercedes",
+  "38": "Vertical instalment campaign frames with Valu branding and a sofa",
+  "39": "Three pink Contact financing story frames featuring furniture and the number 60",
+  "40": "Three summer offer stories with seaside scenes and prices",
+  "41": "Purple supplement bottles suspended beneath a dropper",
+  "42": "Woman seated on a floating mat above a city at twilight",
+  "43": "Pink wellness product promotions with floral and fruit arrangements",
+  "44": "Amber dropper bottle and oversized supplement jar in warm light",
+  "45": "Product sketches and finished compositions with weights and fruit",
+  "46": "Supplement jars lit by moonlight and a bedside lamp",
+  "47": "Neon brain outlines in green and pink above supplement jars",
+  "48": "Weightlifting and sports nutrition ads with glowing lettering",
+  "49": "Woman relaxing at home and a home gym in purple light",
+  "50": "Wellness products arranged beside a laptop and on a breakfast counter",
+  "51": "Close-ups of a handheld massage roller and a textured ball",
+  "52": "Colourful massage sticks and a woman using a foam roller",
+  "53": "Gift basket of supplements and a green seasonal product display",
+  "54": "Amber bottles on wood and hands holding a glowing purple light",
+  "55": "Outdoor meditation and a group in purple behind supplement bottles",
+  "56": "Amazon launch box and a blue shopping collage",
+  "57": "Two illustrated city maps with product and neighbourhood markers",
+  "58": "Smartphone map with a location pin and a city map marked 16",
+  "59": "Paired exercise accessories and a blue product bundle promotion",
+  "60": "Stacked foam rollers and a storefront with oversized promotional numbers",
+  "61": "Outdoor exercise and leg training in vertical social stories",
+  "62": "Three supplement scenes from daytime to bedtime",
+  "63": "Green holiday scene with a pair of bottles and evergreen trees",
+  "64": "Six photographs demonstrating foam rolling positions",
+  "65": "Exercise ball and balance trainer layouts with workout demonstrations",
+  "66": "Seasonal supplement gift set, roller offer and festive bottle arrangements",
+  "67": "Resistance bands shown with leg exercises and an athlete",
+  "68": "Silhouette walking through a glowing violet ring and illustrated night scenes",
+  "69": "Video previews for the product collection and Amazon launch",
+  "70": "Exercise reel beside an animated map of store locations",
+  "71": "White looping jewellery wordmark and raised lettering on a storefront",
+  "72": "Flowing white wordmark on brown with four brand colour swatches",
+  "73": "Five stationery templates in cream, sage, charcoal, white and tan",
+  "74": "Burgundy shopping bag and white takeaway cup bearing the wordmark",
+  "75": "Black wall sign, hanging square sign and circular shop sign",
+  "76": "Comic book scene with two figures exchanging beams of light",
+  "77": "Billing Hours and Healing Hours headline beside a medical hourglass",
+  "78": "Billing concepts illustrated with a city map and prism",
+  "79": "Reports arranged around a basketball hoop and a glowing computer screen",
+  "80": "Healthcare service poster and an upward green arrow over billing documents",
+  "81": "Dark office illustration and bright purple laptop composition",
+  "82": "Seasonal campaign portraits of a clinician and Santa Claus",
+  "83": "Healthcare celebration graphics featuring a stethoscope and a mother lifting a child",
+  "84": "Superhero and antique clock illustrations for the A/R Time Bender story",
+  "85": "Comic panels showing a clinician and a figure trapped in green light",
+  "86": "Clinician balancing patient care and billing in split scenes",
+  "87": "Three frames contrasting medical paperwork with automated billing",
+  "88": "Credentialing horror story posters with red light and a rejection notice",
+  "89": "Leaking pipe with falling coins and a stack of unpaid paperwork",
+  "90": "Two hospital corridor posters explaining why GoBill was built",
+  "91": "Dark comic scene paired with a billing superhero flying through green light",
+  "92": "Hero confronting a data problem and presenting a billing solution",
+  "93": "Halloween graphics featuring a glowing list of claims and a ghostly figure",
+  "94": "Red lightning and golden backlighting in superhero animation and process frames",
+  "95": "Website screens and an approval stamp from the promotional animation",
+  "96": "Remote interview stills and a grid of speakers from the rehab trailer",
+  "97": "Outdoor walking scenes and a wellness message in vertical video frames",
+  "98": "Rehab Playbook title and guest introduction graphics for Justin Moore",
+  "99": "Script wordmark on a turquoise cosmetic jar with a silver lid",
+  "100": "Lip balm labels, handwritten wordmark and pastel brand colours",
+  "101": "Cherry lip balm tin and red label surrounded by fresh cherries",
+  "102": "Pink strawberry lip balm tin and matching label among strawberries",
+  "103": "Red watermelon lip balm tin and label on a blue field of watermelon slices",
+  "104": "Therapist helping a seated patient beside a neck pain headline",
+  "105": "Physical therapy poster and green and blue promotional banners",
+  "106": "Location campaign with a red map pin and a pencil layout study",
+  "107": "Four service flyers with therapists, appointment details and clinic photographs",
+  "108": "Mobile self-service and clinic services posters",
+  "109": "Blue hiring notice and green loyalty programme poster",
+  "110": "Blue and green signage across the Woodhaven clinic storefront",
+  "111": "Clinic logo, circular treatment photos, service icons and QR code",
+  "112": "Whitestone clinic interior beside a wall graphics plan",
+  "113": "Blue and green wall graphic shown flat and installed in a clinic",
+  "114": "Gift box opening into fireworks above a New York skyline",
+  "115": "Seated figure weighed down by rocks and a runner with highlighted joints",
+  "116": "Back pain illustration and a person carrying a box up stairs",
+  "117": "Brain growing like a tree and a colourful World Mental Health Day poster",
+  "118": "Two healthcare ads built around portraits and hands",
+  "119": "Water exercise scene and a phone held on a city street",
+  "120": "Illustrated posture examples and a therapist assisting a stretch",
+  "121": "Preparing food and cycling at sunset in everyday movement posts",
+  "122": "Map pins on clinic opening announcements for two locations",
+  "123": "Four Thanksgiving wellness posts with meals, family and outdoor activities",
+  "124": "Older adults exercising together and a woman stretching on a mat",
+  "125": "Exercise series showing home workouts, a wheelchair and supported movement",
+  "126": "Four close views of manual therapy for the back, legs and neck",
+  "127": "Detox graphic and a tired woman leaning against a window",
+  "128": "Three wellness posts showing confusion, food cravings and stomach discomfort",
+  "129": "Back discomfort and balance issues illustrated in two therapy posts",
+  "130": "Elbow, neck and back pain marked with red highlights",
+  "131": "Service directory with a large green 15 and a grid of treatment photographs",
+  "132": "Outdoor exercise, hydration, stretching and vitamin imagery",
+  "133": "Winter joint pain and a close-up of heat therapy on a knee",
+  "134": "Winter wellness posts about exercise, warm clothing and hydration",
+  "135": "Loyalty programme promotions with rewards, gift graphics and illustrated patients",
+  "136": "Two views of a person looking down at a phone with neck strain highlighted",
+  "137": "Red neck pain highlight and a therapist treating a patient",
+  "138": "Split ice and fire graphic paired with an ice pack on a knee",
+  "139": "Warm winter campaign artwork and a clinic calendar with a patient",
+  "140": "Dark pelvic health posters with a glowing lower spine and orange light trails",
+  "141": "Three pelvic health graphics using anatomy, nerve strands and light effects",
+  "142": "Patient experience posts showing clinic visits, therapy and outdoor activity",
+  "143": "Football stadium and a player at the entrance to a match",
+  "144": "Teal ribbons and a patient portrait for ovarian cancer awareness",
+  "145": "Vertical mental health and neck pain awareness graphics",
+  "146": "Animated loyalty rewards sequence showing points, a gold badge and enrolment",
+  "147": "Illustrated clinic vehicle passing map pins against the New York skyline",
+  "148": "Three vertical desk break frames showing neck and wrist stretches",
+  "149": "Vertical wellness reel with portraits and questions about everyday symptoms",
+  "150": "Landscape and portrait versions of the loyalty programme launch animation",
+  "151": "Fantasy game artwork and an orange Arabic promotional design",
+  "152": "Two Arabic gaming promotions featuring groups of costumed characters",
+  "153": "Two treatments of a football player beneath a bright lightning symbol",
+  "154": "Blue and white healthcare stationery arranged around the bilingual logo",
+  "155": "English and Arabic wordmarks with the standalone blue symbol",
+  "156": "Blue, navy and green swatches showing the brand colour proportions",
+  "157": "Business cards with a stethoscope motif and QR code",
+  "158": "Blue document folder and white branded letterhead",
+  "159": "Printed patient documents and an open blue presentation folder",
+  "160": "Two blue spiral notebooks showing the front and back covers",
+  "161": "Three social posts introducing the brand, a clinician and a treatment plan",
+  "162": "Surgical team, tenth anniversary graphic and stethoscope in blue campaign posts",
+  "163": "Patient questions about waiting lists and access to doctors",
+  "164": "Medical travel ads adapted for square and vertical layouts",
+  "165": "Airplane, luggage and a convention venue in two travel concepts",
+  "166": "Pink unicorn backpacks and a green adventure-themed school bag",
+  "167": "Four school bag posts showing children and character-themed designs",
+  "168": "Pink unicorn backpack campaign with a matching accessory set",
+  "169": "Spider-themed red and blue backpack and matching lunch bag",
+  "170": "Colourful everyday school bags and coordinated accessories",
+  "171": "Patterned backpacks in rocky mountain landscapes",
+  "172": "Football and basketball backpacks in stadium and court settings",
+  "173": "Laptop with a green gaming scene promoting the GTX 16 series",
+  "174": "Six laptop ads featuring games, illuminated keyboards and colourful screens",
+  "175": "Laptop, accessory and price promotions in a six-panel grid",
+  "176": "Five product and offer layouts including computer accessories and monitors",
+  "177": "Two deep blue laptop offers with bright screens and prices",
+  "178": "Blue corporate overview slide with an industrial building photograph",
+  "179": "Four corporate slides with charts, product tiles and factory photography",
+  "180": "Presentation slides featuring project images, customer logos and product data",
+  "181": "Three Arabic honey promotions with jars against warm golden backgrounds",
+  "182": "Honey product posts, seasonal offers and bold discount figures",
+  "183": "Three Arabic restaurant offers with grilled food against a night street",
+  "184": "Black Arabic promotion with a large red 66 and gold accents",
+  "185": "Two purple and white printing service offers with quantities and prices",
+  "186": "Colourful offer grid and a red community campaign featuring athletes",
+  "187": "Two school information boards with colour-coded schedules and diagrams",
+  "188": "Bahrain map, national flag colours and illustrated children on school displays"
+};
+const filmDescriptions={
+  "across-nyc": "A clinic van passes New York landmarks and location pins on an animated map",
+  "acupuncture": "A clinician welcomes a patient in a short introduction to acupuncture services",
+  "amazon": "An animated Amazon launch introduces WellCart recovery products and how to find them",
+  "desk-break": "A short desk routine demonstrates neck rolls and wrist stretches",
+  "hero-final": "A caped hero confronts billing challenges with bursts of blue and red light",
+  "hero-process": "A look at the superhero animation in progress, with the editing timeline beneath the scene",
+  "hip-resistance": "An outdoor exercise demonstration focuses on hip mobility and form",
+  "insta1": "A seaside furniture offer presents room sets and prices in Arabic",
+  "insta2": "An Arabic instalment promotion pairs Valu graphics with a living room set",
+  "insta3": "A sofa and animated Arabic lettering introduce the Contact financing offer",
+  "justin-moore-intro": "An animated Rehab Playbook guest introduction features a portrait of Justin Moore",
+  "kabbani-ramadan": "A lantern-lit Ramadan greeting moves through arched rooms furnished by Kabbani",
+  "kabbani-sale": "A red sale animation pairs a 50% discount with a car and furniture",
+  "listen-to-your-body": "Everyday scenes and questions about cravings and fatigue invite viewers to notice physical signals",
+  "locations": "Animated map pins introduce WellCart locations",
+  "loyalty-landscape": "A widescreen rewards promotion shows registration by phone and a 5,000 point signup offer",
+  "loyalty-portrait": "A vertical launch animation introduces the clinic rewards programme and its benefits",
+  "loyalty-reel": "Illustrated patients and a changing points balance explain how rewards work",
+  "products": "A product showcase introduces recovery and wellness products against violet backgrounds",
+  "rehab-trailer": "A preview of a remote interview about rehabilitation and clinic work",
+  "sports-injuries": "A seated athlete introduces a short feature on sports injury recovery",
+  "website-promo": "Animated website screens introduce billing services and the approval process",
+  "wellness-month": "People walking outdoors accompany a series of wellness messages",
+  "year-in-review": "A year of clinic activity in numbers over footage of treatment spaces"
+};
+const artAlt=(project,page)=>project.name+' — '+artworkDescriptions[page];
+const filmAlt=(project,key)=>project.name+' — '+filmName(key)+'. '+filmDescriptions[key];
 function filmCards(p){
- return p.movies.map((key,i)=>`<button class="plate film" data-p="${p.id}" data-at="${p.count+i}" data-n="${p.count+i}" aria-label="Play ${filmName(key)}"><img loading="lazy" src="work/media/${key}.jpg" alt=""><span>▶ &nbsp; ${filmName(key)}</span></button>`).join('')
+ return p.movies.map((key,i)=>`<button class="plate film" data-p="${p.id}" data-at="${p.count+i}" data-n="${p.count+i}" aria-label="Play ${filmAlt(p,key)}"><img loading="lazy" src="work/media/${key}.jpg" alt="Video preview for ${filmAlt(p,key)}"><span>▶ &nbsp; ${filmName(key)}</span></button>`).join('')
 }
 // PDF artwork retains its printed play icons. Route those clicks to the local film.
 const motionPages={
@@ -97,7 +312,7 @@ function fill(){
  <h2 dir="ltr" style="--letters:${Math.max(7,...p.tab.split(" ").map(w=>w.length))}">${p.tab}</h2><p class="desc">${p.text}</p>
  <button class="view" data-view="${p.id}">${'View project'} ↗</button>
  ${item.movies.length?button('▶ Videos','class="filmJump" data-view="'+p.id+'" data-page="'+item.count+'"'):''}</div>
- <div class="mosaic">${p.art.map(([n,x,y,w,h])=>`<button class="crop" data-view="${p.id}" data-page="${n-item.from}" aria-label="${item.name} · ${n-item.from+1}"><img loading="lazy" src="${source(n)}" alt="" data-box="${[x,y,w,h]}"></button>`).join('')}</div>
+ <div class="mosaic">${p.art.map(([n,x,y,w,h])=>`<button class="crop" data-view="${p.id}" data-page="${n-item.from}" aria-label="${artAlt(item,n)}"><img loading="lazy" src="${source(n)}" alt="${artAlt(item,n)}" data-box="${[x,y,w,h]}"></button>`).join('')}</div>
  <div class="foot"><b>${pad(i+1)} / ${pad(featured.length)}</b><button data-step="${i+1}">${i===last?all()+' ↗':'Next project'+' ↓'}</button></div></article>`
  }).join('');
  get('backProject').ariaLabel='Back';
@@ -187,7 +402,7 @@ function buildDeck(){
   for(const {project:p,pages} of c.groups){
    if(!clientPage.has(p.id))clientPage.set(p.id,slides.length);
    const clips=c.id==='motion'?p.movies.length:0;
-   const art=pages.map(n=>button('<img loading="lazy" decoding="async" src="'+source(n)+'" alt="'+p.name+' · Page '+n+'">','data-p="'+p.id+'" data-at="'+(n-p.from)+'"')).join('');
+   const art=pages.map(n=>button('<img loading="lazy" decoding="async" src="'+source(n)+'" alt="'+artAlt(p,n)+'">','data-p="'+p.id+'" data-at="'+(n-p.from)+'"')).join('');
    add(c.name,'project',`<div class="case" data-kind="${c.id}">
     <div class="caption"><strong>${p.name}</strong><p>${pages.length} ${pages.length===1?'page':'pages'}${clips?' · '+clips+' videos':''}</p>
     <button data-p="${p.id}" data-at="${clips?p.count:pages[0]-p.from}">${clips?'Play videos':'View project'} ↗</button></div>
@@ -273,7 +488,7 @@ function expand(item,animate=true){
   const nums=filter==='all'?Array.from({length:item.count},(_,i)=>item.from+i):chapters.find(c=>c.id===filter).groups.find(g=>g.project===item).pages;
   box.innerHTML='<div class="reel"></div><div class="tools">'+button('View project'+' ↗','class="read" data-n="'+(nums[0]-item.from)+'"')+(clips?button('▶ '+'Motion','data-n="'+item.count+'"'):'')+(nums.length>1?button('←','data-shift="-1" aria-label="Previous"')+button('→','data-shift="1" aria-label="Next"'):'')+'</div>';
   const strip=box.firstElementChild;
-  strip.innerHTML=(clips?filmCards(item):'')+nums.map(page=>{const i=page-item.from;return `<button class="plate" data-n="${i}" aria-label="${item.name} · ${i+1}"><img loading="lazy" src="${source(item.from+i)}" alt=""></button>`}).join('');
+  strip.innerHTML=(clips?filmCards(item):'')+nums.map(page=>{const i=page-item.from;return `<button class="plate" data-n="${i}" aria-label="${artAlt(item,page)}"><img loading="lazy" src="${source(item.from+i)}" alt="${artAlt(item,page)}"></button>`}).join('');
   if(animate){gsap.fromTo(box,{opacity:0,y:10},{opacity:1,y:0,duration:still?0:.32});index.scrollTo({top:row.offsetTop-8,behavior:still?'instant':'smooth'})}
  }
 }
@@ -325,7 +540,9 @@ function renderMedia(i){
  get('full').hidden=clip;get('full').textContent='Zoom in';
  if(clip){
   media.controls=true;media.playsInline=true;media.poster='work/media/'+key+'.jpg';
-  media.setAttribute('aria-label',filmName(key));
+  media.setAttribute('aria-label',item.name+' — '+filmName(key));
+  media.setAttribute('aria-description',filmDescriptions[key]);
+  media.textContent=filmAlt(item,key);
   media.muted=false;
   let fallback=false;
   media.onerror=()=>{
@@ -345,7 +562,7 @@ function renderMedia(i){
   };
   media.src='work/films/'+key+'.mp4'
  }else{
-  media.src=source(item.from+n);media.alt=item.name+' · '+(n+1);media.onclick=e=>{
+  media.src=source(item.from+n);media.alt=artAlt(item,item.from+n);media.onclick=e=>{
    const target=clickedMedia(item,n,e);
    if(target===n||display.classList.contains('zoom'))zoom();else renderMedia(queue.indexOf(target))
   };
