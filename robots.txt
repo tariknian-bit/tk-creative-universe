@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tarikkamal.pages.dev/sitemap.xml
