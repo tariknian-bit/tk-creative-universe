@@ -82,13 +82,91 @@ body{background:radial-gradient(ellipse at center,#101419 0%,#05080b 46%,#020304
 #beginScroll:hover{color:#fff1cc;outline:none}
 #beginScroll svg{display:block;width:20px;margin:auto;filter:drop-shadow(0 0 4px #f2b65688)}
 @keyframes invite{0%,100%{opacity:0}45%,55%{opacity:1}}
+html:not(.preparing) #Layer_1 path:nth-child(n+4):not(#crownProgress){opacity:1;transition:opacity .6s ease}
+html:not(.preparing) #crownProgress{opacity:.82;stroke-width:2.5;transition:opacity .6s ease,stroke-width .6s ease}
+html:has(#contact[open]){overflow:hidden}
+#contact{width:min(550px,94vw);max-height:92dvh;overscroll-behavior:contain;border:1px solid #fed99852;padding:0;background:radial-gradient(ellipse at 95% 0%,#264363,transparent 66%),#0d1927;color:#fff3d9;border-radius:21px;box-shadow:0 30px 120px #0008}
+#contact::backdrop{background:#020815a8;backdrop-filter:blur(9px)}
+#brief{padding:clamp(18px,5vw,38px);font:500 13px/1.5 Montserrat,sans-serif}
+#brief .contactTop,#brief .actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#brief .contactTop span{font-weight:800;color:#f2cc91;letter-spacing:.16em;font-size:11px}
+#brief button,#brief a{font-size:12px;padding:10px 3px}
+#brief h2{font-size:clamp(36px,10vw,68px);margin:24px 0 4px;font-weight:800;line-height:1;letter-spacing:-.055em}
+#brief h2 span,#brief .address,#result{color:#ffd493}
+#brief .pair{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin:26px 0 16px}
+#brief label{display:block;min-width:0}
+#brief input:not([hidden]),#brief textarea{display:block;width:100%;margin-top:6px;border:1px solid #fff3d936;background:#040e1f70;border-radius:9px;padding:11px;color:white;font:400 16px/1.4 Montserrat,sans-serif;resize:vertical}
+#brief textarea::placeholder{color:#abbccf;font-size:14px}
+#brief :focus-visible{outline:2px solid #ffda94;outline-offset:2px}
+#brief .note{font-size:11px;color:#bacadd;margin:10px 0 20px}
+#brief [type=submit]{background:#ffda94;border-radius:24px;color:#102336;font-weight:800;padding:14px 18px}
+#brief [type=submit]:disabled{opacity:.6}
+#result:not(:empty){margin-top:15px}
+@media(max-width:520px){#brief .pair{grid-template-columns:1fr}#brief [type=submit]{width:100%}}
 </style><link rel='stylesheet' href='work/portfolio.css?v=gh1'>
 <main><div id="shot"><div id="scene" role="group" aria-label="BEYOND THE ORDINARY"><canvas id="base" width="1916" height="1080"></canvas><canvas id="grass"></canvas><canvas id="fog"></canvas><div id="night"></div>
 <nav id="social" aria-label="Social links" hidden><div></div></nav><nav lang="en" dir="ltr" id="files" hidden>
 <a target="_blank" rel="noopener" style="--x:35.14%;--y:67.51%" href="downloads/Tarik-Kamal-Portfolio.pdf">Portfolio</a>
 <a target="_blank" rel="noopener" style="--x:44.39%;--y:63.76%" href="downloads/Tarik-Kamal-Art-Director-CV.pdf">Resume</a>
-<a style="--x:67.1%;--y:54.53%" href="mailto:tarik.kamal@live.com">Contact</a>
+<a style="--x:67.1%;--y:54.53%" aria-haspopup="dialog" href="mailto:tarik.kamal@live.com">Contact</a>
 </nav></div></div></main>
+<dialog id="contact" aria-labelledby="contactTitle">
+<form id="brief" method="post" action="https://formsubmit.co/ajax/tarik.kamal@live.com">
+ <div class="contactTop"><span>TKDES STUDIO</span><button type="button" id="closeBrief">← Back to desk</button></div>
+ <h2 id="contactTitle">LET’S TALK<span>.</span></h2>
+ <a class="address" href="mailto:tarik.kamal@live.com">tarik.kamal@live.com ↗</a>
+ <div class="pair">
+ <label>Your name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+ <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+ </div>
+ <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+ <input type="hidden" name="_subject" value="TKDES Studio | Portfolio inquiry">
+ <label>Message<textarea rows="4" name="message" required maxlength="3000" placeholder="Tell me about your project, timeline or idea."></textarea></label>
+ <p class="note">Your message goes to Tarik via FormSubmit.</p>
+ <div class="actions"><button type="submit">Send message ↗</button><button type="button" id="copyBrief">Copy text</button><a id="mailBrief" href="mailto:tarik.kamal@live.com">Use email</a></div>
+ <div id="result" role="status" aria-live="polite"></div>
+</form>
+</dialog>
+<script>
+(()=>{
+ const box=document.getElementById('contact'),form=document.getElementById('brief'),result=document.getElementById('result');
+ const send=form.querySelector('[type=submit]'),note=form.elements.message,mail=document.getElementById('mailBrief');
+ const address=mail.href;
+ const text=()=>[note.value.trim(),form.elements.namedItem('name').value.trim(),form.elements.email.value.trim()].join('\n\n');
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('#files a[href^="mailto:"],#folio .closing a[href^="mailto:"]');
+  if(!link)return;
+  e.preventDefault();box.showModal()
+ });
+ document.getElementById('closeBrief').onclick=()=>box.close();
+ box.onclick=e=>{if(e.target===box)box.close()};
+ mail.onclick=()=>{mail.href=address+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(text())};
+ document.getElementById('copyBrief').onclick=async()=>{
+  if(!text().trim()){note.focus();return}
+  try{await navigator.clipboard.writeText(text());result.textContent='Copied to clipboard.'}
+  catch{note.select();result.textContent='Copy the selected message and email Tarik directly.'}
+ };
+ form.oninput=()=>{note.setCustomValidity('');result.textContent=''};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(send.disabled||form.elements._honey.value)return;
+  if(!note.value.trim()){note.setCustomValidity('Please add a message.');note.reportValidity();return}
+  const data=new FormData(form);
+  send.disabled=true;result.textContent='Sending…';
+  const fields=form.querySelectorAll('input:not([hidden]),textarea');
+  fields.forEach(f=>f.readOnly=true);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{
+   const res=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
+   const info=await res.json();
+   if(!res.ok||String(info.success)!=='true'||/activat|confirm your email/i.test(info.message||''))throw Error();
+   result.textContent='Thanks! Your message was submitted.';form.reset()
+  }catch{result.textContent='Delivery unconfirmed. Your text is still here. Use email or copy it above.'}
+  finally{clearTimeout(timer);send.disabled=false;fields.forEach(f=>f.readOnly=false)}
+ }
+})();
+</script>
+
 <header><div id="name">TARIK KAMAL</div><div><button id="player" hidden>Start</button><button id="skip">Skip</button></div></header>
 <div id="start"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 382.687 382.684">
   <defs>
@@ -439,6 +517,22 @@ const banks=clouds.map(tex=>{
  for(const [stop,value] of [[0,0],[.27,.15],[.49,1],[.75,.24],[1,0]])alpha.addColorStop(stop,'rgba(255,255,255,'+value+')');
  ctx.fillStyle=alpha;ctx.fillRect(0,0,512,256);return plate
 });
+// Precompute a seamless, undulating ribbon. Only its position changes per frame.
+const wisps=clouds.map((tex,i)=>{
+ const out=surface(512,256),c=out.getContext('2d');
+ const im=tex.getContext('2d').getImageData(0,0,512,256),d=im.data;
+ for(let x=0;x<512;x++){
+  const u=x*Math.PI/256;
+  const center=128+30*sin(2*u+i)+11*sin(5*u)+5*sin(9*u);
+  const spread=40+13*sin(3*u+i)+8*sin(5*u);
+  for(let y=0;y<256;y++){
+   const k=(y*512+x)*4,v=d[k+3]/238,r=(y-center)/spread;
+   d[k]=132+73*v;d[k+1]=170+54*v;d[k+2]=205+37*v;
+   d[k+3]=245*smooth(.08,.88,v)*Math.exp(-r*r)
+  }
+ }
+ c.putImageData(im,0,0);return out
+});
 const bank=surface(960,270),mistCtx=bank.getContext('2d');
 function slowFog(n,t){
  const a=smooth(178,202,n);if(!a)return;
@@ -447,19 +541,19 @@ function slowFog(n,t){
  function stream(i,top,h,w,speed,alpha){
   const offset=((227*i-t*speed)%w+w)%w;
   c.globalAlpha=alpha;
-  for(let x=offset-w;x<960;x+=w)c.drawImage(banks[i],x,top+3*sin(.23*t+i),w,h)
+  for(let x=offset-w;x<960;x+=w)c.drawImage(i===2?banks[i]:wisps[i],x,top+3*sin(.23*t+i),w,h)
  }
- stream(2,144,103,553,6,.37);
- stream(0,65,115,472,12,.43);
- stream(1,111,61,360,19,.54);
+ stream(2,135,110,553,5,.48);
+ stream(0,53,157,510,9,.91);
+ stream(1,110,99,390,13,.84);
  c.save();c.globalAlpha=1;c.globalCompositeOperation='destination-in';
  const mask=c.createLinearGradient(0,0,960,0);
  // Let the same bank reappear in the gap between the tree and the seated figure.
  mask.addColorStop(0,'transparent');
- mask.addColorStop(.19,'rgba(255,255,255,'+.72*smooth(251,285,n)+')');
+ mask.addColorStop(.16,'rgba(255,255,255,'+.94*smooth(251,285,n)+')');
  mask.addColorStop(.257,'transparent');
  mask.addColorStop(.405,'transparent');
- mask.addColorStop(.48,'white');
+ mask.addColorStop(.434,'white');
  mask.addColorStop(1,'white');
  c.fillStyle=mask;c.fillRect(0,0,960,270);c.restore();
  ink.save();ink.globalAlpha=a;ink.drawImage(bank,0,-42+42*smooth(205,288,n),1916,540);ink.restore()
